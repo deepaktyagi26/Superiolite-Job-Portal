@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Candidates | Job Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  margin-top: 100px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.candidate-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+
+.card h3 {
+  margin: 0;
+  color: #34495e;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 5px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.skill-badge {
+  background-color: #eef2f7;
+  color: #2d6cdf;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+      <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+
+
+  <div class="container">
+    <h1>💼 Browse Top Candidates</h1>
+
+    <div class="filters">
+      <input type="text" id="skillSearch" placeholder="Search by skill..." />
+      <select id="locationSelect">
+        <option value="">All Locations</option>
+        <option value="Remote">Remote</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+      </select>
+    </div>
+
+    <div id="candidateList" class="candidate-list"></div>
+  </div>
+
+  <script>
+    const candidates = [
+  {
+    name: "Aman Gupta",
+    skills: ["JavaScript", "React", "Node.js"],
+    location: "Remote",
+    experience: "2 years"
+  },
+  {
+    name: "Priya Sharma",
+    skills: ["Python", "Django", "MySQL"],
+    location: "Mumbai",
+    experience: "3 years"
+  },
+  {
+    name: "Ravi Kumar",
+    skills: ["HTML", "CSS", "JavaScript"],
+    location: "Delhi",
+    experience: "1 year"
+  },
+  {
+    name: "Neha Verma",
+    skills: ["Java", "Spring Boot", "AWS"],
+    location: "Delhi",
+    experience: "4 years"
+  }
+];
+
+const skillSearch = document.getElementById("skillSearch");
+const locationSelect = document.getElementById("locationSelect");
+const candidateList = document.getElementById("candidateList");
+
+function displayCandidates(filtered) {
+  candidateList.innerHTML = "";
+
+  if (filtered.length === 0) {
+    candidateList.innerHTML = "<p>No matching candidates found.</p>";
+    return;
+  }
+
+  filtered.forEach(candidate => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <h3>${candidate.name}</h3>
+      <p><strong>Location:</strong> ${candidate.location}</p>
+      <p><strong>Experience:</strong> ${candidate.experience}</p>
+      <div class="skills">
+        ${candidate.skills.map(skill => `<span class="skill-badge">${skill}</span>`).join("")}
+      </div>
+    `;
+    candidateList.appendChild(card);
+  });
+}
+
+function filterCandidates() {
+  const skillInput = skillSearch.value.toLowerCase();
+  const location = locationSelect.value;
+
+  const filtered = candidates.filter(candidate => {
+    const hasSkill = candidate.skills.some(skill =>
+      skill.toLowerCase().includes(skillInput)
+    );
+    const matchesLocation = !location || candidate.location === location;
+    return hasSkill && matchesLocation;
+  });
+
+  displayCandidates(filtered);
+}
+
+skillSearch.addEventListener("input", filterCandidates);
+locationSelect.addEventListener("change", filterCandidates);
+
+// Initial render
+displayCandidates(candidates);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pages | Job Website</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+  margin-top: 90px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.page-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  text-decoration: none;
+  color: #333;
+}
+
+.page-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+  background-color: #f9fcff;
+}
+
+.page-card h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+.page-card p {
+  font-size: 14px;
+  color: #666;
+  margin-top: 8px;
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+      <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+    
+  <div class="container">
+    <h1>📄 All Pages</h1>
+    <div class="pages-grid" id="pagesGrid">
+      <!-- Cards will be injected by JavaScript -->
+    </div>
+  </div>
+  <script>
+    const pages = [
+  { name: "Find Jobs", link: "find-job.html", desc: "Browse job listings and apply." },
+  { name: "Post a Job", link: "post-job.html", desc: "Let employers post job openings." },
+  { name: "Upload CV", link: "upload-cv.html", desc: "Candidates can upload their resumes." },
+  { name: "Candidates", link: "candidates.html", desc: "View and filter job seekers." },
+  { name: "Employers", link: "employers.html", desc: "List of registered employers." },
+  { name: "Blog", link: "blog.html", desc: "Career advice and articles." },
+  { name: "Login", link: "login.html", desc: "Login for candidates and employers." },
+  { name: "Register", link: "register.html", desc: "Create your account to begin." }
+];
+
+const pagesGrid = document.getElementById("pagesGrid");
+
+pages.forEach(page => {
+  const card = document.createElement("a");
+  card.className = "page-card";
+  card.href = page.link;
+  card.innerHTML = `
+    <h3>${page.name}</h3>
+    <p>${page.desc}</p>
+  `;
+  pagesGrid.appendChild(card);
+});
+
+  </script>
+</body>
+</html>

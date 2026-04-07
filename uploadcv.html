@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload CV</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.upload-box {
+  border: 2px dashed #6c63ff;
+  padding: 40px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #f9f9ff;
+  color: #555;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.upload-box:hover {
+  background-color: #eef1ff;
+}
+
+.upload-box p {
+  margin: 0;
+}
+
+#browseText {
+  color: #6c63ff;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #574edc;
+}
+
+#message {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+<body>
+     <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+
+
+  <div class="container">
+    <h2>Upload Your CV</h2>
+    <form id="uploadForm">
+      <div class="upload-box" id="dropArea">
+        <p>Drag & drop your CV here or <span id="browseText">browse</span></p>
+        <input type="file" id="cvFile" accept=".pdf,.doc,.docx" hidden/>
+      </div>
+      <button type="submit">Upload</button>
+      <p id="message"></p>
+    </form>
+  </div>
+  <script>
+    const dropArea = document.getElementById("dropArea");
+const fileInput = document.getElementById("cvFile");
+const form = document.getElementById("uploadForm");
+const message = document.getElementById("message");
+const browseText = document.getElementById("browseText");
+
+// Trigger file input on browse click
+browseText.addEventListener("click", () => fileInput.click());
+
+// Highlight drop area
+dropArea.addEventListener("dragover", (e) => {
+  e.preventDefault();
+  dropArea.style.backgroundColor = "#eef1ff";
+});
+
+// Unhighlight drop area
+dropArea.addEventListener("dragleave", () => {
+  dropArea.style.backgroundColor = "#f9f9ff";
+});
+
+// Handle drop
+dropArea.addEventListener("drop", (e) => {
+  e.preventDefault();
+  dropArea.style.backgroundColor = "#f9f9ff";
+  const files = e.dataTransfer.files;
+  if (files.length > 0) {
+    fileInput.files = files;
+  }
+});
+
+// Form submission
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const file = fileInput.files[0];
+  if (!file) {
+    message.textContent = "Please select a file.";
+    message.style.color = "red";
+    return;
+  }
+
+  const allowedTypes = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+  if (!allowedTypes.includes(file.type)) {
+    message.textContent = "Invalid file type. Only PDF, DOC, and DOCX are allowed.";
+    message.style.color = "red";
+    return;
+  }
+
+  // Simulate upload
+  message.textContent = "Uploading...";
+  message.style.color = "#333";
+
+  setTimeout(() => {
+    message.textContent = "CV uploaded successfully!";
+    message.style.color = "green";
+    form.reset();
+  }, 1500);
+});
+
+  </script>
+</body>
+</html>

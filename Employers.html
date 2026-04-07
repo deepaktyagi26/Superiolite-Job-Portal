@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  margin-top: 100px;
+  max-width: 800px;
+  width: 100%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.stat-box {
+  background: #e9efff;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  flex: 1;
+}
+
+.stat-box h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #4c63af;
+}
+
+.add-job {
+  margin-bottom: 30px;
+}
+
+.add-job form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select, textarea, button {
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #4c63af;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #394b91;
+}
+
+.job-list h3 {
+  margin-bottom: 15px;
+}
+
+.job-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.job-card h4 {
+  margin: 0 0 5px;
+  color: #333;
+}
+
+.job-card p {
+  margin: 3px 0;
+}
+
+  </style>
+</head>
+<body>
+       <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+
+  <div class="container">
+    <h2>Employer Dashboard</h2>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3 id="totalJobs">0</h3>
+        <p>Total Jobs Posted</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="activeJobs">0</h3>
+        <p>Active Jobs</p>
+      </div>
+    </div>
+
+    <div class="add-job">
+      <h3>Post a New Job</h3>
+      <form id="jobForm">
+        <input type="text" id="title" placeholder="Job Title" required />
+        <input type="text" id="location" placeholder="Location" required />
+        <select id="type" required>
+          <option value="">Job Type</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Internship">Internship</option>
+        </select>
+        <textarea id="description" placeholder="Job Description" rows="3" required></textarea>
+        <button type="submit">Post Job</button>
+      </form>
+    </div>
+
+    <div class="job-list" id="jobList">
+      <h3>Your Posted Jobs</h3>
+      <!-- Job cards will appear here -->
+    </div>
+  </div>
+  <script>
+    const jobForm = document.getElementById("jobForm");
+const jobList = document.getElementById("jobList");
+const totalJobs = document.getElementById("totalJobs");
+const activeJobs = document.getElementById("activeJobs");
+
+let jobs = [];
+
+jobForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const location = document.getElementById("location").value.trim();
+  const type = document.getElementById("type").value;
+  const description = document.getElementById("description").value.trim();
+
+  if (!title || !location || !type || !description) return;
+
+  const job = {
+    title,
+    location,
+    type,
+    description,
+    active: true
+  };
+
+  jobs.push(job);
+  renderJobs();
+  jobForm.reset();
+});
+
+function renderJobs() {
+  jobList.innerHTML = "<h3>Your Posted Jobs</h3>";
+
+  jobs.forEach((job, index) => {
+    const card = document.createElement("div");
+    card.className = "job-card";
+    card.innerHTML = `
+      <h4>${job.title}</h4>
+      <p><strong>Location:</strong> ${job.location}</p>
+      <p><strong>Type:</strong> ${job.type}</p>
+      <p>${job.description}</p>
+    `;
+    jobList.appendChild(card);
+  });
+
+  totalJobs.textContent = jobs.length;
+  activeJobs.textContent = jobs.filter(j => j.active).length;
+}
+
+// Initial render
+renderJobs();
+
+  </script>
+</body>
+</html>

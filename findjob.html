@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Find a Job</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #f1f3f7;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 800px;
+  width: 100%;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  margin-top: 90px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.job-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.job-card h3 {
+  margin: 0 0 10px;
+  color: #4c63af;
+}
+
+.job-card p {
+  margin: 4px 0;
+}
+
+  </style>
+</head>
+<body>
+        <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+
+  <div class="container">
+    <h2>Find Your Dream Job</h2>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search job title..." />
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option value="Remote">Remote</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+      </select>
+      <select id="typeFilter">
+        <option value="">All Types</option>
+        <option value="Full-time">Full-time</option>
+        <option value="Part-time">Part-time</option>
+        <option value="Internship">Internship</option>
+      </select>
+    </div>
+
+    <div id="jobList" class="job-list"></div>
+  </div>
+
+  <script>
+    const jobs = [
+  {
+    title: "Frontend Developer",
+    company: "TechNova",
+    location: "Remote",
+    type: "Full-time"
+  },
+  {
+    title: "Backend Engineer",
+    company: "CodeWorks",
+    location: "Delhi",
+    type: "Full-time"
+  },
+  {
+    title: "Intern Web Developer",
+    company: "StartUpX",
+    location: "Mumbai",
+    type: "Internship"
+  },
+  {
+    title: "React Developer",
+    company: "PixelSoft",
+    location: "Remote",
+    type: "Part-time"
+  }
+];
+
+const jobList = document.getElementById("jobList");
+const searchInput = document.getElementById("searchInput");
+const locationFilter = document.getElementById("locationFilter");
+const typeFilter = document.getElementById("typeFilter");
+
+function displayJobs(filteredJobs) {
+  jobList.innerHTML = "";
+  if (filteredJobs.length === 0) {
+    jobList.innerHTML = "<p>No matching jobs found.</p>";
+    return;
+  }
+  filteredJobs.forEach(job => {
+    const card = document.createElement("div");
+    card.className = "job-card";
+    card.innerHTML = `
+      <h3>${job.title}</h3>
+      <p><strong>Company:</strong> ${job.company}</p>
+      <p><strong>Location:</strong> ${job.location}</p>
+      <p><strong>Type:</strong> ${job.type}</p>
+    `;
+    jobList.appendChild(card);
+  });
+}
+
+function filterJobs() {
+  const keyword = searchInput.value.toLowerCase();
+  const location = locationFilter.value;
+  const type = typeFilter.value;
+
+  const filtered = jobs.filter(job => {
+    return (
+      job.title.toLowerCase().includes(keyword) &&
+      (location === "" || job.location === location) &&
+      (type === "" || job.type === type)
+    );
+  });
+
+  displayJobs(filtered);
+}
+
+// Initial display
+displayJobs(jobs);
+
+// Event listeners
+searchInput.addEventListener("input", filterJobs);
+locationFilter.addEventListener("change", filterJobs);
+typeFilter.addEventListener("change", filterJobs);
+
+  </script>
+</body>
+</html>

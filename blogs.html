@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Blog | Career Tips</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6fa;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  margin-top: 100px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  margin-bottom: 30px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.blog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.blog-card {
+  background: #fafbfc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+}
+
+.blog-card h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #34495e;
+}
+
+.blog-card p {
+  font-size: 14px;
+  color: #555;
+  margin-top: 10px;
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+       <header>
+              <div class="logo">
+                  <a href="#"><strong style="color: black;">Superiolite</strong></a>
+              </div>
+              <div class="menu">
+                  <a href="index.html">Home</a>
+                  <a href="findjob.html">Find Jobs</a>
+                  <a href="Employers.html">Employers</a>
+                  <a href="candidates.html">Candidates</a>
+                  <a href="blogs.html">Blogs</a>
+                  <a href="pages.html">Pages</a>
+              </div>
+              <div class="files">
+                  <a href="uploadcv.html">Upload your CV</a>
+                  <a href="login.html" class="files-borders">Login</a>
+                  <a href="signup.html" class="files-borders">SignUp</a>
+                  <a href="jobpost.html" class="files-border" style="color: white;">Job Post</a>
+              </div>
+          </header>
+
+  <div class="container">
+    <h1>📚 Job & Career Blog</h1>
+
+    <input type="text" id="searchInput" placeholder="Search blog posts..." />
+
+    <div id="blogList" class="blog-list"></div>
+  </div>
+
+  <script>
+    const blogs = [
+  {
+    title: "Top 10 Resume Tips for Job Seekers",
+    content: "Make sure your resume is clean, concise, and tailored to the job you're applying for..."
+  },
+  {
+    title: "How to Ace a Virtual Interview",
+    content: "Virtual interviews are now the norm. Prepare your tech, environment, and body language..."
+  },
+  {
+    title: "Best Career Paths in 2025",
+    content: "The job market is evolving fast. Here are the most promising career directions for 2025..."
+  },
+  {
+    title: "Freelancing vs Full-time Jobs: Pros and Cons",
+    content: "Which is better for you? Explore the pros and cons of freelancing vs being employed full-time..."
+  },
+  {
+    title: "LinkedIn Profile Optimization",
+    content: "Your LinkedIn profile can attract recruiters. Here’s how to optimize it for visibility..."
+  }
+];
+
+const blogList = document.getElementById("blogList");
+const searchInput = document.getElementById("searchInput");
+
+function displayBlogs(filteredBlogs) {
+  blogList.innerHTML = "";
+
+  if (filteredBlogs.length === 0) {
+    blogList.innerHTML = "<p>No blog posts found.</p>";
+    return;
+  }
+
+  filteredBlogs.forEach(blog => {
+    const card = document.createElement("div");
+    card.className = "blog-card";
+    card.innerHTML = `
+      <h3>${blog.title}</h3>
+      <p>${blog.content}</p>
+    `;
+    blogList.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase();
+  const filtered = blogs.filter(blog =>
+    blog.title.toLowerCase().includes(query) ||
+    blog.content.toLowerCase().includes(query)
+  );
+  displayBlogs(filtered);
+});
+
+// Initial load
+displayBlogs(blogs);
+
+  </script>
+</body>
+</html>
